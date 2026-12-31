@@ -1,0 +1,115 @@
+{
+  "stays_raw": 101766,
+  "stays_used": 99343,
+  "patients": 69990,
+  "base_rate": 0.11388824577474005,
+  "test_stays": 24858,
+  "patients_in_both": 0,
+  "models": {
+    "Rule: inpatient stays last year": {
+      "auc": 0.6078242252330643,
+      "avg_precision": 0.17059305116934648,
+      "caught_in_top10pct": 0.20362473347547974,
+      "hit_rate_top10pct": 0.23058350100603622
+    },
+    "Logistic regression": {
+      "auc": 0.6656800761725242,
+      "avg_precision": 0.21025320179878762,
+      "caught_in_top10pct": 0.228500355366027,
+      "hit_rate_top10pct": 0.25875251509054326
+    },
+    "Gradient boosting": {
+      "auc": 0.6753667585678936,
+      "avg_precision": 0.22602195428860147,
+      "caught_in_top10pct": 0.24164889836531628,
+      "hit_rate_top10pct": 0.27364185110663986
+    }
+  },
+  "auc_gain_vs_rule_ci95": [
+    0.059834736535478626,
+    0.07610220048984508
+  ],
+  "auc_gain_vs_logistic_ci95": [
+    0.005372807688944994,
+    0.013930351766787512
+  ],
+  "calibration": {
+    "Gradient boosting": {
+      "mean_predicted": 0.11393887539237682,
+      "actual": 0.11320299300024136,
+      "brier": 0.09551954164788835,
+      "auc": 0.6753667585678936
+    },
+    "Logistic regression": {
+      "mean_predicted": 0.11374590700226495,
+      "actual": 0.11320299300024136,
+      "brier": 0.09654738033648182,
+      "auc": 0.6656800761725242
+    },
+    "Logistic, class-balanced": {
+      "mean_predicted": 0.46852811139872785,
+      "actual": 0.11320299300024136,
+      "brier": 0.2266088796330845,
+      "auc": 0.666811124794412
+    }
+  },
+  "groups": {
+    "race: AfricanAmerican": {
+      "stays": 4672,
+      "readmitted": 0.1211472602739726,
+      "predicted": 0.11697633480228785,
+      "flagged": 0.11558219178082192,
+      "caught": 0.25265017667844525,
+      "auc": 0.6849854732968558
+    },
+    "race: Caucasian": {
+      "stays": 18549,
+      "readmitted": 0.11310582780742898,
+      "predicted": 0.11448915123979911,
+      "flagged": 0.09973583481589304,
+      "caught": 0.24547187797902764,
+      "auc": 0.672444699424857
+    },
+    "gender: Female": {
+      "stays": 13200,
+      "readmitted": 0.11462121212121212,
+      "predicted": 0.11540116583763796,
+      "flagged": 0.10363636363636364,
+      "caught": 0.2452081956378057,
+      "auc": 0.6776773510384404
+    },
+    "gender: Male": {
+      "stays": 11658,
+      "readmitted": 0.11159718648138617,
+      "predicted": 0.11228316824900347,
+      "flagged": 0.09581403328186652,
+      "caught": 0.23750960799385087,
+      "auc": 0.6723564816007057
+    },
+    "age_band: under 50": {
+      "stays": 3972,
+      "readmitted": 0.10196374622356495,
+      "predicted": 0.10772033948897994,
+      "flagged": 0.12336354481369587,
+      "caught": 0.345679012345679,
+      "auc": 0.7291000841042893
+    },
+    "age_band: 50-69": {
+      "stays": 9937,
+      "readmitted": 0.10818154372547047,
+      "predicted": 0.10880680142548196,
+      "flagged": 0.08986615678776291,
+      "caught": 0.2241860465116279,
+      "auc": 0.6810753517763327
+    },
+    "age_band: 70+": {
+      "stays": 10949,
+      "readmitted": 0.12183761074070691,
+      "predicted": 0.12085251532454658,
+      "flagged": 0.10064846104667093,
+      "caught": 0.22413793103448276,
+      "auc": 0.6428860452768936
+    }
+  },
+  "careless_split_auc": 0.6725115484720846
+}
